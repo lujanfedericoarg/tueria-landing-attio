@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tueria® — Plataforma Inmobiliaria</title>
+<meta name="description" content="Plataforma Inmobiliaria: publicá en todos los portales, centralizá consultas y agenda, llevá el control de tu equipo y mirá tus objetivos. Datos de ejemplo.">
+<meta name="theme-color" content="#F5F7F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23133039%27/%3E%3Crect x=%2720%27 y=%278%27 width=%276%27 height=%276%27 rx=%273%27 fill=%27%23E8743B%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a href="#modulos" class="skip">Saltar al contenido</a>
+
+<header class="hd">
+  <div class="hd-in">
+    <a href="#inicio" class="logo" aria-label="Tueria inicio"><span class="mk"></span><span class="tq">Tueria</span></a>
+    <nav aria-label="Principal">
+      <a href="#modulos">Módulos</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <span class="sp"></span>
+    <button class="btn ghost sm hide-m" data-panel="login">Iniciar sesión</button>
+    <button class="btn dark sm" data-panel="demo">Agendar una demo</button>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="mnav"><i data-i="menu"></i></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú móvil">
+  <a href="#modulos">Módulos</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#portales">Portales</a><a href="#equipo">Equipo y Objetivos</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+  <div class="mb"><button class="btn ghost" data-panel="login">Iniciar sesión</button><button class="btn dark" data-panel="demo">Agendar demo</button></div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="inicio" data-label="Inicio">
+  <div class="hero-t" id="heroT">
+    <span class="eb hero-rise"><i data-i="spark"></i>Plataforma Inmobiliaria</span>
+    <h1 id="h1">La Plataforma Inmobiliaria que hace andar a tu equipo</h1>
+    <p class="lead hero-rise" style="animation-delay:.9s">Publicá en todos los portales con un click, centralizá consultas y agenda, llevá el control de tu equipo y mirá tus objetivos. Todo en un solo lugar.</p>
+    <div class="ctas hero-rise" style="animation-delay:1.05s"><button class="btn dark" data-panel="demo">Agendar una demo <i data-i="arrow"></i></button><a class="btn white" href="#modulos">Ver los módulos</a></div>
+    <p class="hero-note hero-rise" style="animation-delay:1.2s">Las pantallas muestran <b>datos de ejemplo</b>.</p>
+  </div>
+  <div class="hero-mock hero-rise" style="animation-delay:.8s"><div class="tilt" id="heroTilt"><div id="heroMock" style="height:520px"></div></div></div>
+  <div class="hero-fade"></div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos" aria-label="Se conecta con">
+  <p>Se conecta con <b>lo que ya usás</b></p>
+  <div class="marq"><div class="marq-t" id="marq"></div></div>
+</section>
+
+<!-- FRASE (scroll-linked) -->
+<section class="stmt-track" id="stmt-track" aria-label="Qué hace Tueria">
+  <div class="stmt-pin">
+    <div>
+      <span class="eb"><i data-i="bolt"></i>En una frase</span>
+      <p class="rv" id="stmt">Cargás la propiedad una vez. <span class="tq">Tueria</span> la publica en los portales, junta las consultas y te deja la visita agendada. Vos te ocupás de vender.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS (columna sticky) -->
+<section class="mods" id="modulos" data-label="Módulos">
+  <div class="mods-track" id="modsTrack">
+    <div class="mods-pin">
+      <div class="mods-in">
+        <div class="mods-l">
+          <span class="eb"><i data-i="grid"></i>Módulos de la plataforma</span>
+          <h2>Todo lo que hace tu inmobiliaria, en un solo lugar</h2>
+          <div class="mlist" id="mlist" role="tablist" aria-label="Módulos"></div>
+          <p class="mods-desc" id="modsDesc"></p>
+        </div>
+        <div class="mods-r"><div class="stage" id="stage"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCADO (oscuro, queda fijo bajo la hoja) + HOJA -->
+<div class="cover">
+  <section class="dpin dark" id="mercado" data-label="Mercado">
+    <div class="dpin-in">
+      <div>
+        <span class="eb"><i data-i="map"></i>Análisis de mercado</span>
+        <h2 class="bf">Sabé cuánto vale el m², barrio por barrio</h2>
+        <p class="sub bf" style="--d:.1s">Un mapa del AMBA con el precio mediano por m² de cada partido y de los 48 barrios de CABA. Tocás una zona y ves su ficha y cómo vienen el precio y las consultas. Ideal para tasar con argumentos.</p>
+        <div class="ctas bf" style="--d:.2s"><button class="btn terra" data-panel="demo">Agendar una demo</button><span class="demo-tag" style="align-self:center">Datos de ejemplo</span></div>
+      </div>
+      <div class="nums" id="nums">
+        <div class="num" data-to="4820" data-fmt="n"><small>Búsquedas activas</small><div class="v"><b>0</b><span>compradores e inquilinos buscando</span></div><div class="bar" style="--w:78%"><i></i></div><div class="nf"><span>Mes anterior</span><span>+12 %</span></div></div>
+        <div class="num" data-to="2426" data-fmt="usd"><small>Precio mediano por m² · CABA</small><div class="v"><b>US$ 0</b><span>/ m²</span></div><div class="bar" style="--w:64%"><i></i></div><div class="nf"><span>Tu propiedad: 13 % abajo de la mediana de la zona</span></div></div>
+        <div class="num" data-to="96" data-fmt="n"><small>Reservas activas en la zona</small><div class="v"><b>0</b><span>operaciones en curso</span></div><div class="bar" style="--w:42%"><i></i></div><div class="nf"><span>Casas, departamentos y PH</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet" id="sheet">
+
+    <!-- SITIO WEB PROPIO -->
+    <section class="sec" id="sitio" data-label="Sitio web propio">
+      <div class="wrap split">
+        <div class="txt">
+          <span class="eb"><i data-i="globe"></i>Sitio web propio</span>
+          <h2 class="h2 bf">Tu página web, conectada a toda tu operación</h2>
+          <p class="rise">Publicás una propiedad desde Tueria y aparece en tu sitio al instante: sin cargar todo dos veces y siempre actualizada. El chat con IA integrado atiende las 24 horas y manda cada consulta directo a la plataforma, con la propiedad ya asociada.</p>
+          <p class="strong rise" style="--d:.08s">Arrancás con una plantilla que adaptamos a tu marca y tu dominio, o lo hacemos 100% a medida.</p>
+          <button class="btn white rise" style="--d:.14s" data-panel="demo">Agendar una demo</button>
+        </div>
+        <div class="rise" style="--d:.1s">
+<div class="sitio-vis">
+    <div class="sitio-stage">
+      <div class="sitio-card">
+        <div class="sitio-card-h">
+          <div>
+            <b>Diseño del sitio</b>
+            <p>Probá las plantillas: lo que ya está en Tueria se publica igual en todas. <span class="demo-tag">Datos de ejemplo</span></p>
+          </div>
+          <button type="button" class="btn white sm" id="sitio-preview-btn" aria-live="polite"><i data-i="eye"></i> Vista previa · <span id="sitio-pv-name">Editorial</span></button>
+        </div>
+        <div class="sitio-frame" id="sitio-frame">
+
+          <div class="sitio-pv on" data-tpl="editorial" aria-hidden="false">
+            <div class="spv-bar t-ed">
+              <span class="spv-logo"><i></i>Inmobiliaria Ríoja</span>
+              <span class="spv-links">Comprar · Alquilar · Tasaciones · Nosotros</span>
+              <span class="spv-cta">Escribinos</span>
+            </div>
+            <div class="spv-body t-ed">
+              <p class="spv-kicker">Edición de octubre</p>
+              <h3>Casas con patio<br>en el barrio</h3>
+              <p class="spv-lead">Una selección de propiedades en Palermo, Colegiales y Chacarita.</p>
+              <div class="spv-feat">
+                <div class="spv-ph ph-cream"><span></span><span></span></div>
+                <div>
+                  <small>Palermo · 4 ambientes</small>
+                  <b>Thames 1647</b>
+                  <em>USD 310.000</em>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sitio-pv" data-tpl="urbano" hidden>
+            <div class="spv-bar t-ur">
+              <span class="spv-logo inv"><i></i>Inmobiliaria Ríoja</span>
+              <span class="spv-links inv">Comprar Alquilar Tasaciones</span>
+              <span class="spv-cta dark">Escribinos</span>
+            </div>
+            <div class="spv-body t-ur">
+              <div class="spv-hero-ur">
+                <div>
+                  <small>CABA · En venta</small>
+                  <h3>Vivir en la ciudad</h3>
+                </div>
+                <div class="spv-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="spv-grid3">
+                <div class="spv-mini dark"><b>2 amb.</b><span>USD 128.000</span></div>
+                <div class="spv-mini dark"><b>3 amb.</b><span>USD 196.000</span></div>
+                <div class="spv-mini dark"><b>PH</b><span>USD 240.000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sitio-pv" data-tpl="barrio" hidden>
+            <div class="spv-bar t-ba">
+              <span class="spv-logo"><i></i>Inmobiliaria Ríoja</span>
+              <span class="spv-links">Comprar Alquilar Tasaciones Nosotros</span>
+              <span class="spv-cta">Escribinos</span>
+            </div>
+            <div class="spv-body t-ba">
+              <div class="spv-hero-ba">
+                <div class="spv-ph ph-warm"><span></span><span class="pl"></span></div>
+                <div class="spv-chips"><span>Departamentos</span><span>Casas</span><span>PH</span><span>Locales</span></div>
+              </div>
+              <div class="spv-row">
+                <div class="spv-mini"><div class="spv-ph ph-sm"></div><b>Gorriti 4455</b><span>3 amb. · USD 210.000</span></div>
+                <div class="spv-mini"><div class="spv-ph ph-sm alt"></div><b>Cabildo 2280</b><span>2 amb. · USD 165.000</span></div>
+                <div class="spv-mini"><div class="spv-ph ph-sm"></div><b>Juramento 2150</b><span>PH · USD 198.000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sitio-pv" data-tpl="bento" hidden>
+            <div class="spv-bar t-be">
+              <span class="spv-logo"><i></i>Inmobiliaria Ríoja</span>
+              <span class="spv-links">Comprar Alquilar Contacto</span>
+              <span class="spv-cta">Escribinos</span>
+            </div>
+            <div class="spv-body t-be">
+              <div class="spv-bento">
+                <div class="bn big"><div class="spv-ph ph-cream"></div><b>Destacada</b><span>Thames 1647 · 4 amb.</span></div>
+                <div class="bn stat"><em>48</em><span>en venta</span></div>
+                <div class="bn"><b>Colegiales</b><span>USD 2.150/m²</span></div>
+                <div class="bn cta">Tasá tu propiedad</div>
+                <div class="bn"><b>Alquiler</b><span>12 disponibles</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sitio-pv" data-tpl="esquina" hidden>
+            <div class="spv-body t-es">
+              <div class="spv-esq">
+                <div class="esq-col">
+                  <span class="spv-logo inv"><i></i>Ríoja</span>
+                  <h3>En la esquina de tu barrio</h3>
+                  <span class="spv-cta">Escribinos</span>
+                </div>
+                <div class="esq-main">
+                  <div class="spv-bar t-es-mini"><span class="spv-links">Comprar Alquilar Tasaciones Nosotros</span></div>
+                  <div class="spv-ph ph-warm wide"><span></span><span></span></div>
+                  <div class="spv-row">
+                    <div class="spv-mini"><b>Local en esquina</b><span>Villa Crespo</span></div>
+                    <div class="spv-mini"><b>Casa 4 amb.</b><span>Chacarita</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sitio-pv" data-tpl="mapa" hidden>
+            <div class="spv-bar t-mp">
+              <span class="spv-logo"><i></i>Inmobiliaria Ríoja</span>
+              <span class="spv-links">Mapa · Listado</span>
+              <span class="spv-cta">Escribinos</span>
+            </div>
+            <div class="spv-body t-mp">
+              <div class="spv-map">
+                <div class="spv-map-g" aria-hidden="true"></div>
+                <i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
+                <div class="spv-map-list">
+                  <div><b>Thames 1647</b><span>USD 310.000</span></div>
+                  <div><b>Gorriti 4455</b><span>USD 210.000</span></div>
+                  <div><b>Cabildo 2280</b><span>USD 165.000</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sitio-tmpls" role="listbox" aria-label="Plantillas del sitio">
+          <button type="button" class="sitio-th on" role="option" aria-selected="true" data-tpl="editorial">
+            <span class="sitio-th-pv t-ed" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Editorial</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+          <button type="button" class="sitio-th" role="option" aria-selected="false" data-tpl="urbano">
+            <span class="sitio-th-pv t-ur" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Urbano</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+          <button type="button" class="sitio-th" role="option" aria-selected="false" data-tpl="barrio">
+            <span class="sitio-th-pv t-ba" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Barrio</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+          <button type="button" class="sitio-th" role="option" aria-selected="false" data-tpl="bento">
+            <span class="sitio-th-pv t-be" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Bento</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+          <button type="button" class="sitio-th" role="option" aria-selected="false" data-tpl="esquina">
+            <span class="sitio-th-pv t-es" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Esquina</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+          <button type="button" class="sitio-th" role="option" aria-selected="false" data-tpl="mapa">
+            <span class="sitio-th-pv t-mp" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sitio-th-n">Mapa</span>
+            <span class="sitio-th-now">Actual</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTALES -->
+    <section class="sec tight" id="portales" data-label="Portales">
+      <div class="wrap split rev">
+        <div class="txt">
+          <span class="eb"><i data-i="send"></i>Publicación en portales</span>
+          <h2 class="h2 bf">Publicá una vez. Aparecé en todos los portales.</h2>
+          <p class="rise">Cargás la propiedad una sola vez con fotos, precio y descripción. Elegís en qué portales sale y <span class="tq">Tueria</span> la publica en Zonaprop, Argenprop, Inmuebles Clarín, Buscainmueble y Mercado Libre. Cada consulta vuelve al mismo lugar, con su portal de origen.</p>
+          <p class="strong rise" style="--d:.08s">Un cambio de precio se actualiza en todos a la vez.</p>
+        </div>
+        <div class="rise" style="--d:.1s">
+          <div class="pcard" id="pcard">
+            <div class="pp"><img src="assets/casa-ejemplo.jpg" alt=""><div style="flex:1"><b>Casa con jardín y pileta</b><small>Tigre · 4 amb. · 220 m²</small></div><span class="price">USD 310.000</span></div>
+            <div class="plist" id="plist"></div>
+            <div class="foot"><small><span id="pstat">0 portales elegidos</span> <span class="demo-tag">Datos de ejemplo</span></small><button class="btn dark sm" id="ppub"><i data-i="send"></i><span>Publicar</span></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO Y OBJETIVOS -->
+    <section class="sec tight" id="equipo" data-label="Equipo y Objetivos">
+      <div class="wrap">
+        <div class="sec-h c">
+          <span class="eb"><i data-i="users"></i>Equipo y Objetivos</span>
+          <h2 class="bf">El equipo, coordinado. La meta, semana a semana.</h2>
+          <p>Creá sucursales ilimitadas, sumá gerencias y staff según roles y permisos, y medí el objetivo anual de la oficina, de cada sucursal, team y agente.</p>
+        </div>
+        <div class="split" style="margin-top:56px;align-items:stretch">
+          <div class="org-card rise">
+            <div class="card-h"><i data-i="tree"></i>Organigrama por sucursales<span class="demo-tag">Datos de ejemplo</span></div>
+            <p class="card-p">Sucursales, responsables, teams y agentes. Cada persona ve lo de su team o su sucursal.</p>
+            <div class="org">
+              <span class="on1"><i data-i="building"></i>Inmobiliaria Ríoja</span><span class="vl"></span>
+              <div class="brs">
+                <div class="br"><b><i data-i="pin"></i>Sucursal Palermo</b><div class="tm"><span class="avs"><i class="av p">PR</i><i class="av t">NV</i><i class="av">SM</i></span>Team Palermo · 6</div><div class="tm"><span class="avs"><i class="av s">DH</i><i class="av">LM</i></span>Team Colegiales · 4</div></div>
+                <div class="br"><b><i data-i="pin"></i>Sucursal Belgrano</b><div class="tm"><span class="avs"><i class="av t">AP</i><i class="av p">MR</i><i class="av">CV</i></span>Team Belgrano · 5</div><div class="tm"><span class="avs"><i class="av s">JG</i></span>Team Núñez · 3</div></div>
+              </div>
+            </div>
+            <div class="roles"><span class="chip b">Dirección</span><span class="chip g">Coordinación</span><span class="chip o">Agente</span><span class="chip">Permisos por módulo</span></div>
+          </div>
+          <div class="obj-card rise" style="--d:.1s" id="objCard">
+            <div class="card-h"><i data-i="target"></i>Objetivos 2027<span class="demo-tag">Datos de ejemplo</span></div>
+            <p class="card-p">Meta anual de honorarios, con el ritmo esperado a hoy.</p>
+            <div class="og"><div class="ring" style="--v:68"><b>68%</b></div><div><p>Honorarios · oficina</p><h5>$ 41,2 M</h5><div class="bar"><i style="--w:68%;width:68%"></i></div></div></div>
+            <div class="orow"><b><i class="av p">PR</i>Sucursal Palermo</b><div class="bar"><i style="width:74%"></i></div><span>74%</span></div>
+            <div class="orow"><b><i class="av t">AP</i>Sucursal Belgrano</b><div class="bar"><i class="t" style="width:61%"></i></div><span>61%</span></div>
+            <div class="orow"><b><i class="av s">DH</i>Team Colegiales</b><div class="bar"><i style="width:82%"></i></div><span>82%</span></div>
+            <div class="orow"><b><i class="av">LM</i>Agente L. M.</b><div class="bar"><i class="t" style="width:57%"></i></div><span>57%</span></div>
+            <ul class="ticks"><li><i data-i="check"></i>Objetivo por inmobiliaria, sucursal, team y agente</li><li><i data-i="check"></i>Ritmo para llegar: lo que necesitás por semana hasta diciembre</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="sec tight" id="precios" data-label="Precios">
+      <div class="wrap split" style="align-items:start">
+        <div class="txt">
+          <span class="eb"><i data-i="wallet"></i>Precios</span>
+          <h2 class="h2 bf">Un solo plan, todo incluido.</h2>
+          <p class="rise">Un precio, sin sorpresas.</p>
+          <p class="rise" style="--d:.06s">Sumá usuarios cuando tu equipo crezca y capacitamos a cada nuevo integrante.</p>
+        </div>
+        <div class="pric-card rise" style="--d:.1s;margin-top:0">
+          <div class="pric-plan">
+            <small>Plan único</small>
+            <div class="pric-amt" id="precio-base">$ 64.900 <span>/ mes</span></div>
+            <p>Incluye 5 usuarios. Usuario adicional: $ 3.500 por usuario.</p>
+          </div>
+          <ul class="pric-inc">
+            <li><i data-i="home"></i><span>Cantidad <strong style="color:#E8743B;font-weight:700">ilimitada</strong> de propiedades.</span></li>
+            <li><i data-i="send"></i><span>Republicación en portales inmobiliarios.</span></li>
+            <li><i data-i="map"></i><span>Mapa de tendencia y mapa de calor de mercado.</span></li>
+            <li><i data-i="building"></i><span>Sucursales ilimitadas, sin cargo adicional: un solo plan para toda la empresa.</span></li>
+            <li><i data-i="globe"></i><span>Sitio web propio: una página web básica, personalizada con la identidad de la inmobiliaria y sincronizada con Tueria.</span></li>
+            <li><i data-i="users"></i><span>Red colaborativa.</span></li>
+            <li><i data-i="key"></i><span>Permisos y accesos según rol.</span></li>
+            <li><i data-i="spark"></i><span>Capacitación y soporte cada vez que incorporás nuevos integrantes.</span></li>
+          </ul>
+          <div class="pric-cta"><button class="btn dark" data-panel="demo">Pedí una demo <i data-i="arrow"></i></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec tight" id="preguntas" data-label="Preguntas">
+      <div class="wrap split" style="align-items:start">
+        <div class="txt">
+          <span class="eb"><i data-i="info"></i>Preguntas frecuentes</span>
+          <h2 class="h2 bf">Lo que nos suelen preguntar</h2>
+        </div>
+        <div class="faq" id="faq" style="margin-top:0"></div>
+      </div>
+      <div class="wrap">
+        <div class="crm rise">
+          <div><h3>¿Querés llevar la gestión con nuestra plataforma? Podés conectar el CRM con el que ya trabajás.</h3><p>Sin migrar nada: publicás donde quieras y llevás la gestión en un solo lugar.</p></div>
+          <div class="crm-l" aria-label="CRMs conectables">
+            <figure><img src="assets/integraciones/tokko-broker.svg" alt="Tokko Broker"><figcaption>Tokko Broker</figcaption><span class="pill ok">Activo</span></figure>
+            <figure><img src="assets/integraciones/xintel.svg" alt="Xintel"><figcaption>Xintel</figcaption><span class="pill">Próximamente</span></figure>
+            <figure><img src="assets/integraciones/kiteprop.svg" alt="KiteProp"><figcaption>KiteProp</figcaption><span class="pill">Próximamente</span></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CIERRE OSCURO -->
+<section class="closing dark" id="cierre" data-label="Demo">
+  <p class="big rv" id="stmt2">Menos planillas. Más visitas agendadas. Más tiempo para vender.</p>
+  <div class="close-cta">
+    <h2 class="bf">Te mostramos <span class="tq reg">Tueria</span><br>con tus propiedades</h2>
+    <p class="bf" style="--d:.1s">Agendá una demo por videollamada y lo vemos con tu forma de trabajar.</p>
+    <div class="ctas bf" style="--d:.2s"><button class="btn terra" data-panel="demo">Agendar una demo <i data-i="arrow"></i></button><a class="btn ghost" style="color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)" href="#modulos">Volver a los módulos</a></div>
+  </div>
+  <footer class="sitefoot">
+    <div class="sitefoot-in">
+      <a href="#inicio" class="logo"><span class="mk"></span><span class="tq">Tueria</span></a>
+      <nav><a href="#modulos">Módulos</a><a href="#mercado">Mercado</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><button data-panel="demo">Pedir demo</button></nav>
+      <span class="sp"></span>
+      <span>© 2026 Tueria · Maqueta de landing · Los números y nombres son datos de ejemplo.</span>
+    </div>
+  </footer>
+</section>
+</main>
+
+<!-- píldora sticky -->
+<div class="pill" id="pill" aria-label="Secciones"><div class="dots" id="pdots"></div><span class="nm" id="pnm">Inicio</span></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true" aria-label="Panel lateral"><header><b id="ptitle">Agendar una demo</b><button class="xbtn" id="pclose" aria-label="Cerrar"><i data-i="x"></i></button></header><div class="pbody" id="pbody"></div></aside>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/mocks.js"></script>
+<script src="js/sitio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
