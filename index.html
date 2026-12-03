@@ -12,11 +12,34 @@
 <body>
 <a href="#modulos" class="skip">Saltar al contenido</a>
 
+<div class="topban" id="topban"><a href="#precios">Plataforma Inmobiliaria · un solo plan, todo incluido <span aria-hidden="true">→</span></a><button type="button" class="topban-x" id="topbanX" aria-label="Cerrar aviso">×</button></div>
+
 <header class="hd">
   <div class="hd-in">
     <a href="#inicio" class="logo" aria-label="Tueria inicio"><span class="mk"></span><span class="tq">Tueria</span></a>
     <nav aria-label="Principal">
-      <a href="#modulos">Módulos</a><a href="#flujo">Flujo</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <div class="drop">
+        <button class="drop-btn" type="button" aria-expanded="false">Plataforma <i data-i="chevd"></i></button>
+        <div class="menu" role="menu">
+          <a href="#modulos">Módulos</a>
+          <a href="#flujo">Flujo de una operación</a>
+          <a href="#mercado">Análisis de mercado</a>
+          <a href="#portales">Publicación en portales</a>
+          <a href="#sitio">Sitio web propio</a>
+          <a href="#equipo">Equipo y Objetivos</a>
+        </div>
+      </div>
+      <div class="drop">
+        <button class="drop-btn" type="button" aria-expanded="false">Recursos <i data-i="chevd"></i></button>
+        <div class="menu" role="menu">
+          <a href="#historias">Cómo se usa</a>
+          <a href="#novedades">En la plataforma</a>
+          <a href="#precios">Precios</a>
+          <a href="#preguntas">Preguntas</a>
+        </div>
+      </div>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <span class="sp"></span>
     <button class="btn ghost sm hide-m" data-panel="login">Iniciar sesión</button>
@@ -31,7 +54,7 @@
 
 <main id="top">
 <!-- HERO -->
-<section class="hero" id="inicio" data-label="Inicio">
+<section class="hero fx-hero" id="inicio" data-label="Inicio">
   <div class="hero-t" id="heroT">
     <span class="eb hero-rise"><i data-i="spark"></i>Plataforma Inmobiliaria</span>
     <h1 id="h1">La Plataforma Inmobiliaria que hace andar a tu equipo</h1>
@@ -39,7 +62,24 @@
     <div class="ctas hero-rise" style="animation-delay:1.05s"><button class="btn dark" data-panel="demo">Agendar una demo <i data-i="arrow"></i></button><a class="btn white" href="#modulos">Ver los módulos</a></div>
     <p class="hero-note hero-rise" style="animation-delay:1.2s">Las pantallas muestran <b>datos de ejemplo</b>.</p>
   </div>
-  <div class="hero-mock hero-rise" style="animation-delay:.8s"><div class="tilt" id="heroTilt"><div id="heroMock" style="height:520px"></div></div></div>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-mock hero-rise" style="animation-delay:.8s"><div class="tilt" id="heroTilt"><div id="heroMock" style="height:520px"></div></div></div>
+    <aside class="floatc fc-a" data-depth="10">
+      <small>Nueva consulta</small>
+      <b>Lucía Méndez</b>
+      <span>Thames 1647 · Zonaprop</span>
+    </aside>
+    <aside class="floatc fc-b" data-depth="16">
+      <small>Visita agendada</small>
+      <b>Jueves 10:30</b>
+      <span>Ana Paz · PH Caballito</span>
+    </aside>
+    <aside class="floatc fc-c" data-depth="8">
+      <small>Mercado · CABA</small>
+      <b>US$ 2.511 / m²</b>
+      <span>Mediana · datos de ejemplo</span>
+    </aside>
+  </div>
   <div class="hero-fade"></div>
 </section>
 
@@ -55,6 +95,7 @@
     <div>
       <span class="eb"><i data-i="bolt"></i>En una frase</span>
       <p class="rv" id="stmt">Cargás la propiedad una vez. <span class="tq">Tueria</span> la publica en los portales, junta las consultas y te deja la visita agendada. Vos te ocupás de vender.</p>
+      <p class="stmt-by" id="stmtBy">Equipo Tueria · Inmobiliaria Ríoja <span class="demo-tag">Datos de ejemplo</span></p>
     </div>
   </div>
 </section>
@@ -97,7 +138,7 @@
 
 <!-- MERCADO (oscuro, queda fijo bajo la hoja) + HOJA -->
 <div class="cover">
-  <section class="dpin dark" id="mercado" data-label="Mercado">
+  <section class="dpin dark" id="mercado" data-theme="dark" data-label="Mercado">
     <div class="dpin-in">
       <div class="dpin-top">
         <div>
@@ -421,8 +462,70 @@
 </div>
 
 
+
+<section class="historias" id="historias" data-label="Cómo se usa">
+  <div class="wrap">
+    <div class="sec-h c">
+      <span class="eb"><i data-i="spark"></i>Cómo se usa</span>
+      <h2 class="bf">El día a día, con datos de ejemplo</h2>
+      <p>Tres recorridos de la misma inmobiliaria. Tocá los puntos o esperá: se van pasando solos.</p>
+    </div>
+    <div class="stories" id="stories">
+      <article class="story on" data-i="0">
+        <div>
+          <p class="kicker">Consultas y agenda</p>
+          <h3>De un mensaje en el portal a la visita agendada.</h3>
+          <p>Lucía escribe por Zonaprop. La consulta entra a la bandeja, se responde y el jueves a las 10:30 ya está la visita.</p>
+        </div>
+        <div class="story-vis pipe-mini" aria-hidden="true">
+          <div class="sm-col"><h6>Nueva</h6><div class="sm-card on">Lucía Méndez<small>Zonaprop · Thames 1647</small></div></div>
+          <div class="sm-col"><h6>Respondida</h6><div class="sm-card">Pablo Gómez<small>Mercado Libre · Tigre</small></div></div>
+          <div class="sm-col"><h6>Visita</h6><div class="sm-card">Ana Paz<small>jue 10:30 · Caballito</small></div></div>
+        </div>
+      </article>
+      <article class="story" data-i="1">
+        <div>
+          <p class="kicker">Publicación en portales</p>
+          <h3>Una ficha. Los portales que elijas.</h3>
+          <p>La casa de Tigre se carga una vez. Zonaprop, Argenprop, Inmuebles Clarín y Buscainmueble quedan publicados; un cambio de precio se actualiza en todos.</p>
+        </div>
+        <div class="story-vis" aria-hidden="true">
+          <div class="sm-pub"><b>Casa con jardín y pileta</b><span>Tigre · USD 310.000</span><ul><li>Zonaprop · Publicado</li><li>Argenprop · Publicado</li><li>Inmuebles Clarín · Publicado</li><li>Buscainmueble · Publicado</li></ul></div>
+        </div>
+      </article>
+      <article class="story" data-i="2">
+        <div>
+          <p class="kicker">Análisis de mercado</p>
+          <h3>Tasar con el m² del barrio.</h3>
+          <p>En Floresta la mediana está en US$ 2.150 el m². Tu propiedad, a US$ 1.870, queda 13 % abajo: un argumento para la tasación.</p>
+        </div>
+        <div class="story-vis" aria-hidden="true">
+          <div class="sm-mkt"><small>Floresta · datos de ejemplo</small><b>13 % abajo de la mediana</b><div class="mk-bar" style="--w:87%"><i class="mk-fill" style="width:87%"></i><em class="mk-p" style="left:76%"></em><em class="mk-m" style="left:87%"></em></div><div class="mk-vs"><div><span>Tu propiedad</span><b>US$ 1.870/m²</b></div><div><span>Mediana</span><b>US$ 2.150/m²</b></div></div></div>
+        </div>
+      </article>
+      <div class="dots-nav" id="storyDots" role="tablist" aria-label="Recorridos"><button class="on" aria-label="Consultas"></button><button aria-label="Portales"></button><button aria-label="Mercado"></button></div>
+      <p class="flow-note"><span class="demo-tag">Datos de ejemplo</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="novedades" id="novedades" data-label="Plataforma">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eb"><i data-i="grid"></i>En la plataforma</span>
+      <h2 class="bf">Todo lo que ya está, en un solo lugar</h2>
+    </div>
+    <div class="logs" id="logs">
+      <article class="log rise"><time>Sitio web propio</time><strong>Tu página, sincronizada</strong><span>Las propiedades publicadas en Tueria aparecen en tu sitio al instante, con plantilla a tu marca.</span></article>
+      <article class="log rise" style="--d:.08s"><time>IA y MCP</time><strong>Preguntale a tu inmobiliaria</strong><span>Consultá visitas, precios y metas en castellano desde Claude, ChatGPT, Gemini, Grok u otra IA con MCP.</span></article>
+      <article class="log rise" style="--d:.16s"><time>Objetivos</time><strong>La meta, semana a semana</strong><span>Honorarios de la oficina y el ritmo de tasaciones, captaciones, consultas, visitas y cierres.</span></article>
+      <article class="log rise" style="--d:.24s"><time>Mercado</time><strong>El m² de tu zona</strong><span>AMBA y los 48 barrios de CABA, con tendencia de precio y consultas. Ideal para tasar.</span></article>
+    </div>
+  </div>
+</section>
+
 <!-- RADAR -->
-<section class="radar-sec" id="radar" data-label="Hoy">
+<section class="radar-sec" id="radar" data-theme="dark" data-label="Hoy">
   <div class="radar-in">
     <div class="radar" id="radarVis" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -457,7 +560,7 @@
 </section>
 
 <!-- CIERRE OSCURO -->
-<section class="closing dark" id="cierre" data-label="Demo">
+<section class="closing dark" id="cierre" data-theme="dark" data-label="Demo">
   <p class="big rv" id="stmt2">Menos planillas. Más visitas agendadas. Más tiempo para vender.</p>
   <div class="close-cta">
     <h2 class="bf">Te mostramos <span class="tq reg">Tueria</span><br>con tus propiedades</h2>

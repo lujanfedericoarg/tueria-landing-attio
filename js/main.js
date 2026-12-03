@@ -7,6 +7,32 @@ const mobile=()=>innerWidth<=1000;
 window.TUERIA_PRECIO_MENSUAL='64.900';
 TQI.paint&&TQI.paint(document);
 
+/* ---- banner ---- */
+const ban=$('#topban'),banX=$('#topbanX');
+if(banX)banX.addEventListener('click',()=>{ban&&ban.remove();document.body.classList.add('ban-off')});
+
+/* ---- nav dropdowns (click en touch) ---- */
+$$('.drop-btn').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();const d=b.parentNode,on=d.classList.contains('open');$$('.drop').forEach(x=>x.classList.remove('open'));if(!on)d.classList.add('open');b.setAttribute('aria-expanded',String(!on));});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.drop'))$$('.drop').forEach(x=>x.classList.remove('open'))});
+
+/* ---- historias (dots + auto) ---- */
+(function(){
+  const stories=$$('#stories .story'),dots=$$('#storyDots button');
+  if(!stories.length)return;
+  let i=0,tm;
+  function show(n){
+    i=(n+stories.length)%stories.length;
+    stories.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+  }
+  dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);arm();}));
+  function arm(){clearInterval(tm);if(reduce)return;tm=setInterval(()=>{if(!document.hidden)show(i+1)},4200);}
+  arm();
+})();
+
+
 /* ---- scroll suave (Lenis, con fallback nativo) ---- */
 let lenis=null;
 if(!reduce&&window.Lenis){try{lenis=new Lenis({duration:1.1,smoothWheel:true});}catch(e){lenis=null}}
@@ -75,7 +101,7 @@ $$('.bf,.rise').forEach(e=>ioR.observe(e));
 const obj=$('#objCard');const ioO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('go');ioO.disconnect()}}),{threshold:.3});ioO.observe(obj);
 
 /* ---- píldora ---- */
-const secs=['inicio','flujo','modulos','mercado','sitio','portales','equipo','precios','preguntas','radar','cierre'].map(id=>document.getElementById(id));
+const secs=['inicio','flujo','modulos','mercado','sitio','portales','equipo','historias','precios','preguntas','radar','cierre'].map(id=>document.getElementById(id));
 const pdots=$('#pdots'),pnm=$('#pnm'),pill=$('#pill');
 pdots.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.label}" title="${s.dataset.label}"></a>`).join('');
 const dots=$$('a',pdots);let curS=-1;
@@ -98,14 +124,36 @@ const hero=$('#inicio'),heroT=$('#heroT'),tilt=$('#heroTilt'),hd=document.queryS
 const stmtTrack=$('#stmt-track'),stmt2El=$('#stmt2');
 function wordsProg(ws,p){const n=Math.round(clamp(p)*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
 
+const stmtBy=$('#stmtBy');
+const darks=$$('[data-theme="dark"]');
+function syncNav(){
+  if(!hd)return;
+  const box=hd.getBoundingClientRect();
+  const on=darks.some(el=>{const r=el.getBoundingClientRect();return r.top<=box.bottom-8&&r.bottom>=box.top+8});
+  hd.classList.toggle('on-dark',on);
+}
 function update(){
   const vh=innerHeight,y=scrollY;
   /* hero */
   const hp=clamp(y/(vh*.9));
-  if(!reduce){heroT.style.transform=`translateY(${hp*-40}px)`;heroT.style.opacity=1-hp*.9;tilt.style.transform=`rotateX(${14*(1-clamp(y/(vh*.7)))}deg) scale(${.94+.06*clamp(y/(vh*.7))})`}
+  const desk=innerWidth>1000;
+  if(!reduce && desk){
+    if(heroT){heroT.style.transform=`translateY(${hp*-40}px)`;heroT.style.opacity=String(1-Math.min(1,hp/.55)*.95);}
+    if(tilt)tilt.style.transform=`rotateX(${14*(1-clamp(y/(vh*.7)))}deg) scale(${.94+.06*clamp(y/(vh*.7))})`;
+    $$('[data-depth]').forEach(el=>{
+      const d=+el.dataset.depth,p=hp;
+      el.style.transform=`translate3d(${(p-.15)*d*.8}px,${(0.5-p)*d*3.2}px,0)`;
+    });
+    const stage=$('#heroStage');
+    if(stage)stage.style.opacity=String(1-Math.max(0,hp-.8)/.2);
+  }
   hd.classList.toggle('sc',y>20);
+  syncNav();
   /* frase */
-  const st=stmtTrack.getBoundingClientRect();wordsProg(stmt,(-st.top+vh*.1)/(st.height-vh*1.0));
+  const st=stmtTrack.getBoundingClientRect();
+  const qp=clamp((-st.top+vh*.1)/(st.height-vh*1.0));
+  wordsProg(stmt,qp);
+  if(stmtBy)stmtBy.classList.toggle('on',qp>.92);
   /* módulos (columna sticky solo en desktop) */
   if(!mobile()&&track){
     const mr=track.getBoundingClientRect(),span=track.offsetHeight-vh,mp=clamp(-mr.top/span);
