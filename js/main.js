@@ -36,15 +36,17 @@ const items=$$('.mi',mlist),slides=$$('.slide',stage);
 let cur=-1;
 function setMod(i){if(i===cur)return;cur=i;items.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-selected',k===i)});slides.forEach((s,k)=>s.classList.toggle('on',k===i));desc.textContent=L[i].d;if(mobile()){const it=items[i];mlist.scrollTo({left:it.offsetLeft-24,behavior:'smooth'})}}
 items.forEach((b,i)=>b.addEventListener('click',()=>{const r=track.getBoundingClientRect(),top=r.top+scrollY,span=track.offsetHeight-innerHeight;scrollToY(top+span*((i+.5)/L.length),false)}));
-/* demo portales toggles */
-function bindPlist(root,statSel){const tg=$$('.tg',root);tg.forEach(t=>t.addEventListener('click',()=>{t.classList.toggle('on');const row=t.parentNode;$('.st',row).textContent=t.classList.contains('on')?'Elegido':'No elegido';const n=tg.filter(x=>x.classList.contains('on')).length;$(statSel).textContent=n+(n===1?' portal elegido':' portales elegidos')}))}
-bindPlist($('#mkPlist'),'#mkPstat');
-
-/* ---- portales (sección) ---- */
-const PL=[['Zonaprop','portales/zonaprop-128.png'],['Argenprop','portales/argenprop.png'],['Inmuebles Clarín','portales/inmuebles-clarin.png',1],['Buscainmueble','portales/buscainmueble.png',1],['Mercado Libre','portales/mercadolibre.svg']];
-$('#plist').innerHTML=PL.map(l=>`<div class="prow"><img class="${l[2]?'full':''}" src="assets/${l[1]}" alt=""><b>${l[2]?'':l[0]}</b><span class="st">No elegido</span><i class="tg"></i></div>`).join('');
-bindPlist($('#pcard'),'#pstat');
-$('#ppub').addEventListener('click',function(){const on=$$('#plist .tg.on');const b=this,sp=$('span',b);if(!on.length){$('#pstat').textContent='Elegí al menos un portal';return}sp.textContent='Publicando…';setTimeout(()=>{on.forEach(t=>$('.st',t.parentNode).textContent='Publicada');sp.textContent='Publicado en '+on.length;$('#pstat').textContent='Datos de ejemplo: no se publicó nada';},800)});
+/* ---- demos (portales, pipeline, órbita, objetivos, flujo, radar, carrusel) ---- */
+if(window.TQDemo){
+  TQDemo.mountCarousel();
+  $$('[data-pub], #pcard').forEach(TQDemo.bindPublish);
+  $$('.pipe').forEach(TQDemo.bindPipe);
+  const oa=$('#objApp');if(oa)TQDemo.bindObj(oa);
+  $$('.obj-app').forEach(TQDemo.bindObj);
+  TQDemo.mountFlow($('#flow'));
+  TQDemo.mountRadar($('#radar'));
+  const porb=$('#porb');if(porb)porb.innerHTML=TQDemo.orbitHTML('portales');
+}
 
 /* ---- FAQ ---- */
 const FAQ=[['¿Qué es Tueria?',`${TQ} es una Plataforma Inmobiliaria para inmobiliarias de Latinoamérica: propiedades, publicación en portales, consultas, agenda, análisis de mercado, objetivos y equipo en un solo lugar.`],
@@ -73,7 +75,7 @@ $$('.bf,.rise').forEach(e=>ioR.observe(e));
 const obj=$('#objCard');const ioO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('go');ioO.disconnect()}}),{threshold:.3});ioO.observe(obj);
 
 /* ---- píldora ---- */
-const secs=['inicio','modulos','mercado','sitio','portales','equipo','precios','preguntas','cierre'].map(id=>document.getElementById(id));
+const secs=['inicio','flujo','modulos','mercado','sitio','portales','equipo','precios','preguntas','radar','cierre'].map(id=>document.getElementById(id));
 const pdots=$('#pdots'),pnm=$('#pnm'),pill=$('#pill');
 pdots.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.label}" title="${s.dataset.label}"></a>`).join('');
 const dots=$$('a',pdots);let curS=-1;
@@ -104,17 +106,21 @@ function update(){
   hd.classList.toggle('sc',y>20);
   /* frase */
   const st=stmtTrack.getBoundingClientRect();wordsProg(stmt,(-st.top+vh*.1)/(st.height-vh*1.0));
-  /* módulos */
-  const mr=track.getBoundingClientRect(),span=track.offsetHeight-vh,mp=clamp(-mr.top/span);
-  const idx=Math.min(L.length-1,Math.floor(mp*L.length));setMod(idx);
-  items.forEach((it,k)=>it.style.setProperty('--p',k<idx?1:k>idx?0:clamp(mp*L.length-idx)));
+  /* módulos (columna sticky solo en desktop) */
+  if(!mobile()&&track){
+    const mr=track.getBoundingClientRect(),span=track.offsetHeight-vh,mp=clamp(-mr.top/span);
+    const idx=Math.min(L.length-1,Math.floor(mp*L.length));setMod(idx);
+    items.forEach((it,k)=>it.style.setProperty('--p',k<idx?1:k>idx?0:clamp(mp*L.length-idx)));
+  }
   /* cierre frase */
   const c2=stmt2El.getBoundingClientRect();wordsProg(stmt2,(vh*.85-c2.top)/(vh*.5));
   /* píldora */
-  const mid=vh*.5;let a=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)a=i});
-  // mercado queda pinned: se considera activo hasta que la hoja cubra
+  const mid=vh*.5;let a=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=mid)a=i});
   setSec(a);
-  const sr=mods.getBoundingClientRect();pill.classList.toggle('show',sr.top<vh*.5);
+  const sr=mods.getBoundingClientRect();
+  const inMods=mobile()&&sr.top<80&&sr.bottom>vh*.45;
+  pill.classList.toggle('away',inMods);
+  pill.classList.toggle('show',sr.top<vh*.5&&!inMods);
 }
 let tick=false;
 function raf(t){if(lenis)lenis.raf(t);update();requestAnimationFrame(raf)}

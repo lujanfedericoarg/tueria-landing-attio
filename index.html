@@ -16,7 +16,7 @@
   <div class="hd-in">
     <a href="#inicio" class="logo" aria-label="Tueria inicio"><span class="mk"></span><span class="tq">Tueria</span></a>
     <nav aria-label="Principal">
-      <a href="#modulos">Módulos</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+      <a href="#modulos">Módulos</a><a href="#flujo">Flujo</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
     </nav>
     <span class="sp"></span>
     <button class="btn ghost sm hide-m" data-panel="login">Iniciar sesión</button>
@@ -25,7 +25,7 @@
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú móvil">
-  <a href="#modulos">Módulos</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#portales">Portales</a><a href="#equipo">Equipo y Objetivos</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+  <a href="#modulos">Módulos</a><a href="#flujo">Flujo</a><a href="#mercado">Mercado</a><a href="#sitio">Sitio web propio</a><a href="#portales">Portales</a><a href="#equipo">Equipo y Objetivos</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
   <div class="mb"><button class="btn ghost" data-panel="login">Iniciar sesión</button><button class="btn dark" data-panel="demo">Agendar demo</button></div>
 </nav>
 
@@ -59,6 +59,20 @@
   </div>
 </section>
 
+
+<!-- FLUJO DEL DÍA -->
+<section class="flujo" id="flujo" data-label="Flujo">
+  <div class="sec-h c wrap">
+    <span class="eb"><i data-i="trend"></i>El recorrido de una operación</span>
+    <h2 class="bf">De la tasación al cobro, en un solo flujo</h2>
+    <p>Así se mueve una propiedad en Tueria. Cada paso queda registrado y el equipo ve en qué está.</p>
+  </div>
+  <div class="flow" id="flow">
+    <div class="flow-canvas" id="flowCanvas"></div>
+    <p class="flow-note"><span class="demo-tag">Datos de ejemplo</span> · Una casa en Tigre, de la tasación al cierre.</p>
+  </div>
+</section>
+
 <!-- MÓDULOS (columna sticky) -->
 <section class="mods" id="modulos" data-label="Módulos">
   <div class="mods-track" id="modsTrack">
@@ -74,22 +88,49 @@
       </div>
     </div>
   </div>
+  <div class="mods-car" id="modsCar">
+    <div class="mods-intro"><span class="eb"><i data-i="grid"></i>Módulos de la plataforma</span><h2>Todo lo que hace tu inmobiliaria, en un solo lugar</h2></div>
+    <div class="mcar" id="mcar"></div>
+    <div class="mcar-ui"><span class="frac" id="mcarFrac">1 / 9</span><div class="mcar-dots" id="mcarDots"></div></div>
+  </div>
 </section>
 
 <!-- MERCADO (oscuro, queda fijo bajo la hoja) + HOJA -->
 <div class="cover">
   <section class="dpin dark" id="mercado" data-label="Mercado">
     <div class="dpin-in">
-      <div>
-        <span class="eb"><i data-i="map"></i>Análisis de mercado</span>
-        <h2 class="bf">Sabé cuánto vale el m², barrio por barrio</h2>
-        <p class="sub bf" style="--d:.1s">Un mapa del AMBA con el precio mediano por m² de cada partido y de los 48 barrios de CABA. Tocás una zona y ves su ficha y cómo vienen el precio y las consultas. Ideal para tasar con argumentos.</p>
-        <div class="ctas bf" style="--d:.2s"><button class="btn terra" data-panel="demo">Agendar una demo</button><span class="demo-tag" style="align-self:center">Datos de ejemplo</span></div>
+      <div class="dpin-top">
+        <div>
+          <span class="eb"><i data-i="map"></i>Análisis de mercado</span>
+          <h2 class="bf">Sabé cuánto vale el m², barrio por barrio</h2>
+          <p class="sub bf" style="--d:.1s">Un mapa del AMBA con el precio mediano por m² de cada partido y de los 48 barrios de CABA. Tocás una zona y ves su ficha y cómo vienen el precio y las consultas. Ideal para tasar con argumentos.</p>
+          <div class="ctas bf" style="--d:.2s"><button class="btn terra" data-panel="demo">Agendar una demo</button><span class="demo-tag" style="align-self:center">Datos de ejemplo</span></div>
+        </div>
+        <div class="mmap rise">
+          <div class="mtop"><div class="seg" id="mseg"><button data-m="amba" class="on">AMBA</button><button data-m="caba">CABA</button></div><span class="demo-tag">Datos de ejemplo</span></div>
+          <div class="mwrap"><svg id="msvg" viewBox="0 0 400 280" role="img" aria-label="Mapa del AMBA, datos de ejemplo"></svg>
+            <div class="mleg"><span>US$/m²</span><i style="background:#DCE6E8"></i><i style="background:#A9BDC2"></i><i style="background:#6F8C94"></i><i style="background:#3C5C66"></i><i style="background:#133039"></i></div>
+          </div>
+          <div class="mficha" id="mficha"></div>
+        </div>
       </div>
-      <div class="nums" id="nums">
-        <div class="num" data-to="4820" data-fmt="n"><small>Búsquedas activas</small><div class="v"><b>0</b><span>compradores e inquilinos buscando</span></div><div class="bar" style="--w:78%"><i></i></div><div class="nf"><span>Mes anterior</span><span>+12 %</span></div></div>
-        <div class="num" data-to="2426" data-fmt="usd"><small>Precio mediano por m² · CABA</small><div class="v"><b>US$ 0</b><span>/ m²</span></div><div class="bar" style="--w:64%"><i></i></div><div class="nf"><span>Tu propiedad: 13 % abajo de la mediana de la zona</span></div></div>
-        <div class="num" data-to="96" data-fmt="n"><small>Reservas activas en la zona</small><div class="v"><b>0</b><span>operaciones en curso</span></div><div class="bar" style="--w:42%"><i></i></div><div class="nf"><span>Casas, departamentos y PH</span></div></div>
+      <div class="dkpis" id="dkpis">
+        <div class="dkk" data-n="4820"><small>Búsquedas activas</small><b>0</b><span>compradores e inquilinos buscando</span></div>
+        <div class="dkk">
+          <small>Tu propiedad vs. la mediana de la zona</small>
+          <p class="mk-delta">13 % abajo de la mediana de Floresta</p>
+          <div class="mk-vs"><div><span>Tu propiedad</span><b>US$ 1.870/m²</b></div><div><span>Mediana de Floresta</span><b>US$ 2.150/m²</b></div></div>
+          <div class="mk-bar" style="--w:87%"><i class="mk-fill"></i><em class="mk-p" style="left:76%" title="Tu propiedad"></em><em class="mk-m" style="left:87%" title="Mediana"></em></div>
+          <div class="mk-bar-l"><span>Tu propiedad</span><span>Mediana</span></div>
+        </div>
+        <div class="dkk" data-n="96">
+          <small>Reservas activas de la zona</small><b>0</b><span>operaciones en curso</span>
+          <div class="mk-tipos">
+            <div class="mk-tipo"><span class="nm">Casa</span><em>28</em><span class="chips"><span>2 amb 6</span><span>3 amb 14</span><span>4+ 8</span></span></div>
+            <div class="mk-tipo"><span class="nm">Departamento</span><em>51</em><span class="chips"><span>1 amb 9</span><span>2 amb 22</span><span>3 amb 16</span><span>4+ 4</span></span></div>
+            <div class="mk-tipo"><span class="nm">PH</span><em>17</em><span class="chips"><span>2 amb 7</span><span>3 amb 10</span></span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -280,15 +321,16 @@
 
     <!-- PORTALES -->
     <section class="sec tight" id="portales" data-label="Portales">
-      <div class="wrap split rev">
+      <div class="wrap split">
         <div class="txt">
           <span class="eb"><i data-i="send"></i>Publicación en portales</span>
           <h2 class="h2 bf">Publicá una vez. Aparecé en todos los portales.</h2>
           <p class="rise">Cargás la propiedad una sola vez con fotos, precio y descripción. Elegís en qué portales sale y <span class="tq">Tueria</span> la publica en Zonaprop, Argenprop, Inmuebles Clarín, Buscainmueble y Mercado Libre. Cada consulta vuelve al mismo lugar, con su portal de origen.</p>
           <p class="strong rise" style="--d:.08s">Un cambio de precio se actualiza en todos a la vez.</p>
+          <div class="orb-wrap rise" id="porb" style="--d:.16s"></div>
         </div>
         <div class="rise" style="--d:.1s">
-          <div class="pcard" id="pcard">
+          <div class="pcard" id="pcard" data-pub="sec">
             <div class="pp"><img src="assets/casa-ejemplo.jpg" alt=""><div style="flex:1"><b>Casa con jardín y pileta</b><small>Tigre · 4 amb. · 220 m²</small></div><span class="price">USD 310.000</span></div>
             <div class="plist" id="plist"></div>
             <div class="foot"><small><span id="pstat">0 portales elegidos</span> <span class="demo-tag">Datos de ejemplo</span></small><button class="btn dark sm" id="ppub"><i data-i="send"></i><span>Publicar</span></button></div>
@@ -318,15 +360,8 @@
             </div>
             <div class="roles"><span class="chip b">Dirección</span><span class="chip g">Coordinación</span><span class="chip o">Agente</span><span class="chip">Permisos por módulo</span></div>
           </div>
-          <div class="obj-card rise" style="--d:.1s" id="objCard">
-            <div class="card-h"><i data-i="target"></i>Objetivos 2027<span class="demo-tag">Datos de ejemplo</span></div>
-            <p class="card-p">Meta anual de honorarios, con el ritmo esperado a hoy.</p>
-            <div class="og"><div class="ring" style="--v:68"><b>68%</b></div><div><p>Honorarios · oficina</p><h5>$ 41,2 M</h5><div class="bar"><i style="--w:68%;width:68%"></i></div></div></div>
-            <div class="orow"><b><i class="av p">PR</i>Sucursal Palermo</b><div class="bar"><i style="width:74%"></i></div><span>74%</span></div>
-            <div class="orow"><b><i class="av t">AP</i>Sucursal Belgrano</b><div class="bar"><i class="t" style="width:61%"></i></div><span>61%</span></div>
-            <div class="orow"><b><i class="av s">DH</i>Team Colegiales</b><div class="bar"><i style="width:82%"></i></div><span>82%</span></div>
-            <div class="orow"><b><i class="av">LM</i>Agente L. M.</b><div class="bar"><i class="t" style="width:57%"></i></div><span>57%</span></div>
-            <ul class="ticks"><li><i data-i="check"></i>Objetivo por inmobiliaria, sucursal, team y agente</li><li><i data-i="check"></i>Ritmo para llegar: lo que necesitás por semana hasta diciembre</li></ul>
+          <div class="obj-card rise" style="--d:.1s;padding:10px" id="objCard">
+            <div id="objApp"></div>
           </div>
         </div>
       </div>
@@ -385,6 +420,42 @@
   </div>
 </div>
 
+
+<!-- RADAR -->
+<section class="radar-sec" id="radar" data-label="Hoy">
+  <div class="radar-in">
+    <div class="radar" id="radarVis" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="rglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E8743B" stop-opacity=".0"/><stop offset="1" stop-color="#E8743B" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rbeam" x1="50%" y1="50%" x2="50%" y2="0%"><stop offset="0" stop-color="#E8743B" stop-opacity=".0"/><stop offset=".4" stop-color="#E8743B" stop-opacity=".0"/><stop offset="1" stop-color="#E8743B" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="178" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".8"/>
+        <circle cx="200" cy="200" r="132" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".8"/>
+        <circle cx="200" cy="200" r="86" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".8"/>
+        <circle cx="200" cy="200" r="42" fill="none" stroke="rgba(255,255,255,.10)" stroke-width=".8"/>
+        <g stroke="rgba(255,255,255,.10)" stroke-width=".6" stroke-dasharray="3 5">
+          <line x1="200" y1="22" x2="200" y2="378"/><line x1="22" y1="200" x2="378" y2="200"/>
+          <line x1="63" y1="63" x2="337" y2="337"/><line x1="337" y1="63" x2="63" y2="337"/>
+        </g>
+        <g class="beam"><path d="M200 200 L200 22 A178 178 0 0 1 268 38 Z" fill="url(#rbeam)"/></g>
+        <circle cx="200" cy="200" r="4" fill="#fff"/>
+      </svg>
+      <div class="core"><span class="mk"></span></div>
+      <div class="rpings" id="rpings"></div>
+    </div>
+    <div class="radar-copy">
+      <h2 class="bf" id="radarH">Tu día ordenado</h2>
+      <p id="radarP">Las consultas entran, se responden y la visita queda agendada. Vos ves el pulso de la oficina en un solo lugar.</p>
+      <div class="rtabs" id="rtabs">
+        <button class="rtab on" data-i="0"><div class="rt">Tu día ordenado</div><p>Consultas nuevas, respuestas y visitas de hoy.</p><div class="rbar"><i></i></div></button>
+        <button class="rtab" data-i="1"><div class="rt">Tus propiedades en todos los portales</div><p>Publicás una vez y el aviso se actualiza en todos.</p><div class="rbar"><i></i></div></button>
+        <button class="rtab" data-i="2"><div class="rt">El mercado de tu zona</div><p>El m² de tu barrio y cómo viene la demanda.</p><div class="rbar"><i></i></div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CIERRE OSCURO -->
 <section class="closing dark" id="cierre" data-label="Demo">
   <p class="big rv" id="stmt2">Menos planillas. Más visitas agendadas. Más tiempo para vender.</p>
@@ -411,9 +482,12 @@
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Panel lateral"><header><b id="ptitle">Agendar una demo</b><button class="xbtn" id="pclose" aria-label="Cerrar"><i data-i="x"></i></button></header><div class="pbody" id="pbody"></div></aside>
 
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/geo-mercado.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/mocks.js"></script>
 <script src="js/sitio.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/mapa-attio.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

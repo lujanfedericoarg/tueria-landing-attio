@@ -9,12 +9,11 @@ let n=0;const A=()=>`data-a style="--i:${n++}"`;
 const kcard=(nm,p,c,d,ch='')=>`<div class="kcard" ${A()}><b>${nm}</b><small>${p}</small><div class="r"><span class="chip ${ch}">${c}</span><span>${d}</span></div></div>`;
 const MOD={};
 
-MOD.agenda=()=>{n=0;return app('Consultas','Consultas y agenda',`<div class="kb">
- <div class="kc"><h6><s></s>Nueva<em>3</em></h6>${kcard('Lucía Méndez','Thames 1647 · 4° B','Zonaprop','hoy','o')}${kcard('Sofía Herrera','Gorriti 4455 · PB','Argenprop','16 h','b')}${kcard('Nicolás Vidal','Lavalleja 980','Zonaprop','19 nov','o')}</div>
- <div class="kc"><h6><s style="background:#E8743B"></s>Seguimiento<em>2</em></h6>${kcard('Pablo Gómez','Casa · Tigre','Mercado Libre','2 nov','y')}${kcard('Carla Vidal','Cabildo 2280 · 3° A','Argenprop','28 oct','b')}</div>
- <div class="kc"><h6><s style="background:#7E57C2"></s>Visita agendada<em>2</em></h6>${kcard('Ana Paz','PH · Caballito','jue 10:30','Nicolás V.','g')}${kcard('Martín Ruiz','Juramento 2150 · 6°','vie 16:00','Sofía M.','g')}</div>
- <div class="kc"><h6><s style="background:#2B6B48"></s>Reservada<em>1</em></h6>${kcard('Diego Herrera','Echeverría 1890','USD 99.000','hoy','g')}</div>
- </div>`,'<span class="bt w">Estado: Todas</span><span class="bt">+ Nueva consulta</span>');};
+MOD.agenda=()=>{n=0;return app('Consultas','Consultas y agenda',`<div class="pipe" data-pipe ${A()}>
+  <div class="pipe-board"></div>
+  <aside class="pipe-panel"></aside>
+</div>`,'<span class="bt w">Estado: Todas</span><span class="bt">+ Nueva consulta</span>');};
+
 
 const cli=(i,nm,srch,ag,st,cl,d)=>`<tr ${A()}><td><span class="who"><i class="av ${i}">${nm.split(' ').map(x=>x[0]).join('')}</i>${nm}</span></td><td class="hm"><small>${srch}</small></td><td class="hm">${ag}</td><td><span class="chip ${cl}">${st}</span></td><td class="hm"><small>${d}</small></td></tr>`;
 MOD.clientes=()=>{n=0;return app('Clientes','Clientes',`<div class="tabs"><span class="on">Todos 124</span><span>Compradores 71</span><span>Propietarios 38</span><span>Inquilinos 15</span></div><table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Búsqueda</th><th class="hm">Agente</th><th>Estado</th><th class="hm">Último contacto</th></tr></thead><tbody>
@@ -34,7 +33,14 @@ ${pc('Juramento 2150','Belgrano · PH · 95 m²','USD 198.000','c','Publicada','
 
 const LG=[['Zonaprop','portales/zonaprop-128.png',0],['Argenprop','portales/argenprop.png',0],['Inmuebles Clarín','portales/inmuebles-clarin.png',1],['Buscainmueble','portales/buscainmueble.png',1],['Mercado Libre','portales/mercadolibre.svg',0]];
 const prow=(l,i)=>`<div class="prow" ${A()}><img class="${l[2]?'full':''}" src="assets/${l[1]}" alt=""><b>${l[2]?'':l[0]}</b><span class="st">No elegido</span><i class="tg" data-t="${i}"></i></div>`;
-MOD.portales=()=>{n=0;return app('Propiedades','Publicación en portales',`<div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:4px" ${A()}><img src="assets/casa-ejemplo.jpg" alt="" style="width:46px;height:46px;border-radius:9px;object-fit:cover"><div style="flex:1"><b style="font-size:13px">Casa con jardín y pileta</b><small style="display:block;color:var(--mut)">Tigre · 4 amb. · 220 m²</small></div><b>USD 310.000</b></div><div class="plist" id="mkPlist">${LG.map(prow).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px" ${A()}><small style="color:var(--mut)" id="mkPstat">0 portales elegidos</small><span class="bt">Publicar</span></div>`,'<span class="bt w">Historial</span>');};
+MOD.portales=()=>{n=0;return app('Propiedades','Publicación en portales',`<div class="pub-stack" data-pub="mod">
+  <div class="pcard" style="box-shadow:none;padding:10px" ${A()}>
+    <div class="pp"><img src="assets/casa-ejemplo.jpg" alt=""><div style="flex:1"><b>Casa con jardín y pileta</b><small>Tigre · 4 amb. · 220 m²</small></div><span class="price">USD 310.000</span></div>
+    <div class="plist"></div>
+    <div class="foot"><small><span class="pstat" id="mkPstat">0 portales elegidos</span> <span class="demo-tag">Datos de ejemplo</span></small><button class="btn dark sm ppub" type="button"><i data-i="send"></i><span>Publicar</span></button></div>
+  </div>
+</div>`,'<span class="bt w">Historial</span>');};
+
 
 MOD.gastos=()=>{n=0;return app('Gastos','Gestión económica',`<div class="kpis"><div class="kpi" ${A()}><small>Gastos del mes</small><b>$ 4,28 M</b><s>-6%</s></div><div class="kpi" ${A()}><small>Sucursales</small><b>3</b></div><div class="kpi" ${A()}><small>Pendientes de pago</small><b>$ 612 mil</b></div></div>
 <div ${A()}><div class="cols"><div style="--h:48%"></div><div style="--h:62%"></div><div style="--h:55%"></div><div style="--h:78%"></div><div style="--h:66%"></div><div class="t" style="--h:58%"></div></div><div class="cl"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
@@ -44,8 +50,8 @@ MOD.gastos=()=>{n=0;return app('Gastos','Gestión económica',`<div class="kpis"
 <tr ${A()}><td><span class="chip g">Servicios</span></td><td>Sucursal Belgrano</td><td style="text-align:right;font-weight:500">$ 215.000</td></tr></tbody></table>`,'<span class="bt w">Mes: Noviembre</span><span class="bt">+ Gasto</span>');};
 
 const orow=(a,nm,w,t)=>`<div class="orow" ${A()}><b><i class="av ${a}">${nm.split(' ').map(x=>x[0]).join('').slice(0,2)}</i>${nm}</b><div class="bar"><i class="${t?'t':''}" style="--w:${w}%"></i></div><span>${w}%</span></div>`;
-MOD.objetivos=()=>{n=0;return app('Objetivos','Objetivos 2027',`<div class="og" ${A()}><div class="ring" style="--v:68"><b>68%</b></div><div><p>Honorarios · oficina</p><h5>$ 41,2 M de $ 60 M</h5><div class="bar"><i style="--w:68%"></i></div></div></div>
-${orow('p','Sucursal Palermo',74)}${orow('t','Sucursal Belgrano',61,1)}${orow('s','Team Colegiales',82)}${orow('','Agente L. M.',57,1)}`,'<span class="bt w">Oficina</span><span class="bt w">2027</span>');};
+MOD.objetivos=()=>{n=0;return app('Objetivos','Objetivos 2026',`<div ${A()}>${(window.TQDemo&&TQDemo.objHTML())||''}</div>`,'<span class="bt w">Oficina</span><span class="bt w">2026</span>');};
+
 
 const ht=(c,nm,v,sel='')=>`<div class="ht ${c} ${sel}" ${A()}><b>${nm}</b><span>US$ ${v}/m²</span></div>`;
 MOD.mercado=()=>{n=0;return app('Mercado','Mercado · CABA',`<div class="heat">
@@ -55,12 +61,16 @@ ${ht('h2','Villa Crespo','2.240')}${ht('h2','Almagro','2.050')}${ht('h1','Flores
 <div class="ficha" ${A()}><div><small>Palermo · depto. en venta</small><b>US$ 3.906</b><small>mediana de noviembre</small></div><svg class="spark" viewBox="0 0 220 56" preserveAspectRatio="none"><path d="M0 44 L24 40 L48 42 L72 34 L96 30 L120 31 L144 22 L168 18 L192 14 L220 8"/><path class="d" d="M0 46 L40 44 L80 40 L120 37 L160 31 L220 24"/></svg></div>`,'<span class="bt w">AMBA</span><span class="bt w">CABA</span>');};
 
 const AIS=[['claude','Claude',1],['chatgpt','ChatGPT'],['googlegemini','Gemini'],['grok','Grok']];
-MOD.ia=()=>{n=0;return app('Hoy','IA y MCP',`<div class="chat"><div class="ais" ${A()}>${AIS.map(a=>`<span class="${a[2]?'on':''}"><svg viewBox="0 0 24 24" fill="currentColor">${(window.__LOGOS||{})[a[0]]||''}</svg>${a[1]}</span>`).join('')}<span>Otra IA con MCP</span></div>
-<div class="bub u" ${A()}>¿Qué visitas tengo mañana?</div>
-<div class="bub a" ${A()}>Mañana tenés <b>2 visitas</b> agendadas:<ul><li>${I('calendar')}<b>10:30</b> Ana Paz · PH Caballito</li><li>${I('calendar')}<b>16:00</b> Martín Ruiz · Juramento 2150</li></ul></div>
-<div class="bub u" ${A()}>¿Cuánto vale el m² en Palermo?</div>
-<div class="bub a" ${A()}>En Palermo el m² está en <b>US$ 3.906</b> (mediana de noviembre, departamentos en venta).</div>
-<div class="inp" ${A()}>Preguntá lo que quieras…<i data-i="up"></i></div></div>`,'<span class="chip b">Ejemplos ilustrativos</span>');};
+MOD.ia=()=>{n=0;return app('Hoy','IA y MCP',`<div class="pub-stack">
+  <div class="orb-wrap" ${A()}>${(window.TQDemo&&TQDemo.orbitHTML('mcp'))||''}</div>
+  <div class="chat">
+    <div class="ais" ${A()}><span class="on"><img src="assets/logos/claude.svg" alt="" style="width:14px;height:14px">Claude</span><span><img src="assets/logos/chatgpt.svg" alt="" style="width:14px;height:14px">ChatGPT</span><span><img src="assets/logos/googlegemini.svg" alt="" style="width:14px;height:14px">Gemini</span><span><img src="assets/logos/grok.svg" alt="" style="width:14px;height:14px">Grok</span></div>
+    <div class="bub u" ${A()}>¿Qué visitas tengo mañana?</div>
+    <div class="bub a" ${A()}>Mañana tenés <b>2 visitas</b> agendadas:<ul><li>${I('calendar')}<b>10:30</b> Ana Paz · PH Caballito</li><li>${I('calendar')}<b>16:00</b> Martín Ruiz · Juramento 2150</li></ul></div>
+    <div class="inp" ${A()}>Preguntá lo que quieras…<i data-i="up"></i></div>
+  </div>
+</div>`,'<span class="chip b">Ejemplos ilustrativos</span>');};
+
 
 MOD.sitio=()=>{n=0;return `<div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Vista previa del sitio · Barrio</span>${demo}</div><div class="site"><div class="nv"><b>Inmobiliaria Ríoja</b>Comprar · Alquilar · Tasaciones · Nosotros<span class="bt2">Escribinos</span></div><div class="hr" ${A()}><h4>Encontrá tu próximo hogar en el barrio</h4><p>Tus propiedades de Tueria, publicadas al instante.</p></div><div class="row"><div class="pcd" ${A()}><div class="pph c"></div><div class="t"><b>Gorriti 4455</b><small>3 amb.</small><em>USD 210.000</em></div></div><div class="pcd" ${A()}><div class="pph b"></div><div class="t"><b>Cabildo 2280</b><small>2 amb.</small><em>USD 165.000</em></div></div><div class="pcd" ${A()}><div class="pph"></div><div class="t"><b>Juramento 2150</b><small>PH</small><em>USD 198.000</em></div></div></div></div></div>`;};
 
